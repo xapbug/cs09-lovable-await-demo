@@ -35,7 +35,7 @@ const Candidates = () => {
     if (!confirm(`Delete candidate "${name}"?`)) return;
     const { error } = await supabase.from("candidates").delete().eq("id", id);
     if (error) toast.error("Failed to delete");
-    else { toast.success("Candidate deleted"); fetchCandidates(); }
+    else { toast.success("Candidate deleted"); await fetchCandidates(); }
   };
 
   const filtered = candidates.filter(c =>

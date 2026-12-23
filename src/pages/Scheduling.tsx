@@ -88,7 +88,7 @@ const Scheduling = () => {
   const handleStatusChange = async (id: string, status: string) => {
     await supabase.from("scheduled_interviews").update({ status } as any).eq("id", id);
     toast.success(`Status updated to ${status}`);
-    fetchAll();
+    await fetchAll();
   };
 
   const getCandidateName = (id: string | null) => candidates.find(c => c.id === id)?.name || "Unknown";

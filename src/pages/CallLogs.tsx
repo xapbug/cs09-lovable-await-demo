@@ -42,7 +42,7 @@ const CallLogs = () => {
     await supabase.from("transcripts").delete().eq("call_id", id);
     const { error } = await supabase.from("calls").delete().eq("id", id);
     if (error) toast.error("Failed to delete");
-    else { toast.success("Call deleted"); fetchCalls(); }
+    else { toast.success("Call deleted"); await fetchCalls(); }
   };
 
   const formatDuration = (seconds: number) => {
