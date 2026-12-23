@@ -24,7 +24,7 @@ const Campaigns = () => {
     if (!confirm(`Delete campaign "${name}"?`)) return;
     const { error } = await supabase.from("campaigns").delete().eq("id", id);
     if (error) toast.error("Failed to delete");
-    else { toast.success("Campaign deleted"); fetchCampaigns(); }
+    else { toast.success("Campaign deleted"); await fetchCampaigns(); }
   };
 
   const statusColors: Record<string, string> = {
